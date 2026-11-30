@@ -22,7 +22,7 @@ function GodTube() {
    
         
         let thisPath = paths.filter(t=>t.name==path)[0].path
-        const goodUrl = `util/proxy.php?url=https://www.godtube.com/media/sort/?categoryUrl=${thisPath}&sort=MostPopular&time=Today&page=1&size=15`;
+        const goodUrl = `${import.meta.env.BASE_URL}util/proxy.php?url=https://www.godtube.com/media/sort/?categoryUrl=${thisPath}&sort=MostPopular&time=Today&page=1&size=15`;
         //const goodUrl = "util/godtube_scrape.php?path=" + thisPath;
         console.log("fetching godtube", goodUrl)
         

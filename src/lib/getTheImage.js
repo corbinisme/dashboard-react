@@ -3,7 +3,7 @@
 function getTheImage(props) {
     const url = props.url;
     console.log("props", props)
-    const  fullUrl = "util/proxy.php?url=" + url
+    const  fullUrl = `${import.meta.env.BASE_URL}util/proxy.php?url=` + url
     // call an API to get the source of the page and then extract the image from og:image
    console.log("Fetching image for URL:", fullUrl);
         fetch(fullUrl)

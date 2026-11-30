@@ -33,7 +33,7 @@ function App() {
   return (
     <div className="App" data-theme={theme}>
       <DndProvider backend={HTML5Backend}>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route path="/" element={<Layout themeChange={updateTheme} theme={theme} />}>
             <Route index element={<Happy />} />

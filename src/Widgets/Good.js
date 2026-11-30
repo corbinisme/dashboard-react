@@ -4,7 +4,7 @@ import SwiperComponent from './Swiper';
 function Good(props) {
 
     const [post, setPost] = useState();
-    //const goodUrl = "proxy.php?url=https://www.goodnewsnetwork.org/feed/";
+    //const goodUrl = "util/proxy.php?url=https://www.goodnewsnetwork.org/feed/";
     //  
     const goodUrl = 'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.goodnewsnetwork.org%2Ffeed%2F';
     useEffect(() => {

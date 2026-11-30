@@ -7,7 +7,7 @@ function Devto(props) {
 
     const [post, setPost] = useState();
     let urlformat = "https://dev.to/feed";
-    const devtoUrl = 'util/proxy.php?url=https://api.rss2json.com/v1/api.json?rss_url=' + urlformat;
+    const devtoUrl = `${import.meta.env.BASE_URL}util/proxy.php?url=https://api.rss2json.com/v1/api.json?rss_url=` + urlformat;
 
     useEffect(() => {
 

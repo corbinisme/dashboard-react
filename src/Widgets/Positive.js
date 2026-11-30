@@ -7,7 +7,7 @@ function Positive(props) {
     //const goodUrl = "proxy.php?url=https://www.goodnewsnetwork.org/feed/";
     //  
     //https://www.foxnews.com/category/good-news
-    const goodUrl = 'util/loadRSS.php?url=https://www.positive.news/feed/';
+    const goodUrl = `${import.meta.env.BASE_URL}util/loadRSS.php?url=https://www.positive.news/feed/`;
     useEffect(() => {
 
         fetch(goodUrl)

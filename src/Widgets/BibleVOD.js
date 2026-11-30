@@ -9,7 +9,7 @@ const BibleVOD = () => {
         const fetchData = async () => {
             try {
                 // Use your proxy if you still get CORS errors!
-                const response = await fetch('util/proxy.php?url=https://www.biblegateway.com/votd/get/?format=atom');
+                const response = await fetch(`${import.meta.env.BASE_URL}util/proxy.php?url=https://www.biblegateway.com/votd/get/?format=atom`);
                 const text = await response.text();
 
                 const parser = new DOMParser();

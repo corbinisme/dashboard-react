@@ -21,7 +21,7 @@ function BoredPanda(props) {
             setDataLength(dat.items.length);
             dat.items.forEach(function(item){
         
-                const  fullUrl = "util/proxy.php?url=" + item.link
+                const  fullUrl = `${import.meta.env.BASE_URL}util/proxy.php?url=` + item.link
                 console.log("Fetching image for URL:", fullUrl);
                 fetch(fullUrl).then(response => response.text())
                 .then(html => {

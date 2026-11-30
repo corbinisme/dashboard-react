@@ -6,7 +6,7 @@ function SunnySkyz(props) {
     const [post, setPost] = useState();
     
     let max = 6;
-    const goodUrl = 'util/loadRSS.php?url=https://feeds.feedburner.com/SunnySkyz';
+    const goodUrl = `${import.meta.env.BASE_URL}util/loadRSS.php?url=https://feeds.feedburner.com/SunnySkyz`;
     useEffect(() => {
         
         fetch(goodUrl)

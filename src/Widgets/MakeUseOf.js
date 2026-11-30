@@ -13,7 +13,7 @@ function MakeUseOf(props) {
     console.log("makeuseof url", goodUrl)
     useEffect(() => {
         
-        fetch("util/loadRSS.php?url=http://feeds.feedburner.com/makeuseof/pMkw")
+        fetch(`${import.meta.env.BASE_URL}util/loadRSS.php?url=http://feeds.feedburner.com/makeuseof/pMkw`)
         .then(response=>response.json())
         .then(dat=>{
             

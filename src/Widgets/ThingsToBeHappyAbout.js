@@ -24,7 +24,7 @@ function ThingsToBeHappyAbout() {
         
         let thisPath = paths.filter(t=>t.name==path)[0].path;
 
-        const goodUrl = `util/proxy.php?url=https://thingstobehappyabout.com/data/api/${path}.php?q=`;
+        const goodUrl = `${import.meta.env.BASE_URL}util/proxy.php?url=https://thingstobehappyabout.com/data/api/${path}.php?q=`;
         //const goodUrl = "util/godtube_scrape.php?path=" + thisPath;
 
         
