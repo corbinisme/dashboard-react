@@ -1,22 +1,34 @@
 export const DEFAULT_FILTER_WORDS = ['Christmas', 'Trans', 'Horoscope', 'LGBTQ'];
-export const FILTER_STORAGE_KEY = 'dashboard.filters.v1';
+export const FILTER_STORAGE_KEY = 'dashboard.filters.v2';
+export const LEGACY_FILTER_STORAGE_KEY = 'dashboard.filters.v1';
 
-export function readCustomFilters() {
+export function readFilters() {
     try {
         const stored = localStorage.getItem(FILTER_STORAGE_KEY);
-        if (stored === null) return { words: [], error: '' };
-        const words = JSON.parse(stored);
+        const legacy = stored === null ? localStorage.getItem(LEGACY_FILTER_STORAGE_KEY) : null;
+        if (stored === null && legacy === null) return { words: [...DEFAULT_FILTER_WORDS], error: '' };
+        const words = JSON.parse(stored === null ? legacy : stored);
         if (!Array.isArray(words) || words.some((word) => typeof word !== 'string' || !word.trim())) {
             throw new Error('Invalid saved filters');
         }
-        return { words, error: '' };
+        const combined = stored === null ? [...DEFAULT_FILTER_WORDS, ...words] : words;
+        const seen = new Set();
+        return {
+            words: combined.map((word) => word.trim()).filter((word) => {
+                const normalized = word.toLowerCase();
+                if (seen.has(normalized)) return false;
+                seen.add(normalized);
+                return true;
+            }),
+            error: ''
+        };
     } catch (error) {
         console.error('Unable to load saved content filters:', error);
-        return { words: [], error: 'Unable to load your saved filters. Default filters are active; changes will replace the saved filters.' };
+        return { words: [...DEFAULT_FILTER_WORDS], error: 'Unable to load your saved filters. Default filters are active; changes will replace the saved filters.' };
     }
 }
 
-export function saveCustomFilters(words) {
+export function saveFilters(words) {
     localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(words));
 }
 

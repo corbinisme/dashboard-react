@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import Widget from './Widget';
-import widgets from '../data/widgets.json';
+import Widget from '../../src/Widgets/Widget';
+import widgets from '../../src/data/widgets.json';
 
 afterEach(() => {
     widgets.boredPanda.showFeaturedImages = true;

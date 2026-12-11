@@ -11,7 +11,7 @@ export default defineConfig(({ command, isPreview, mode }) => {
         name: 'jsx-in-js',
         enforce: 'pre',
         async transform(code, id) {
-          if (!/[/\\]src[/\\].*\.js$/.test(id)) return;
+          if (!/[/\\](?:src|test)[/\\].*\.js$/.test(id)) return;
           return transformWithEsbuild(code, id, { loader: 'jsx', jsx: 'automatic' });
         },
       },
@@ -50,7 +50,7 @@ export default defineConfig(({ command, isPreview, mode }) => {
     test: {
       environment: 'jsdom',
       globals: true,
-      setupFiles: './src/setupTests.js',
+      setupFiles: './test/setupTests.js',
     },
   };
 });

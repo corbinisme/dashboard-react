@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import Widget from './Widget';
+import Widget from '../../src/Widgets/Widget';
 
 afterEach(() => {
   vi.unstubAllEnvs();

@@ -39,10 +39,25 @@
 }
 .App #mainNav {
   background-color: var(--headerBG);
+  padding: 1em;
 }
 .App #mainNav .d-flex {
   justify-content: space-between;
   align-items: center;
+}
+
+.smiley {
+  display:inline-block;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: yellow;
+  border: 2px solid black;
+  color: #000!important;
+  width: 2em;
+  height: 2em;
+  text-align: center;
+  font-weight: bold;
+  transform: rotate(90deg);
 }
 
 .App .portlet.card {
@@ -172,6 +187,15 @@
 
 .content-filters {
   margin-top: 1.5rem;
+}
+
+.content-filters .modal-content {
+  background-color: var(--headerBG);
+  color: var(--text-color);
+}
+
+.App[data-theme="dark"] .content-filters .btn-close {
+  filter: invert(1);
 }
 
 

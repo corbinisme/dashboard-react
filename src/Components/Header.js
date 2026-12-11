@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons';
 function Header(props) {
 
     const themeChange = props.themeChange;
@@ -18,8 +20,8 @@ function Header(props) {
 
                     <div className="d-flex justify-content-space-between">
                         <a className="navbar-brand js-scroll-trigger" href="#page-top">
-                            <img src={`${import.meta.env.BASE_URL}img/goat2.png`} />
-                            <span>Corbin<em>rose</em></span>
+                            <span className="smiley">:)</span>
+                            <span>Good<em>news</em></span>
                         </a>
                         
             
@@ -38,7 +40,8 @@ function Header(props) {
                             <a className="btn btn-secondary themeToggle" 
                                 onClick={() => themeChange(theme)}
                                 href="#">
-                                {theme == "dark" ? "Light" : "Dark"}
+                                <FontAwesomeIcon icon={theme === "dark" ? faSun : faMoon} aria-hidden="true" className="me-1" />
+                                {theme === "dark" ? "Light" : "Dark"}
                             </a>
 
                             <a className='btn btn-secondary menutoggle ms-3' onClick={toggleMenu}>

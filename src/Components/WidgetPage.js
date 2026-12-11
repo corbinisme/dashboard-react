@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowDown, faArrowUp } from '@fortawesome/free-solid-svg-icons';
 import widgets from '../data/widgets.json';
 import Widget from '../Widgets/Widget';
 
@@ -55,8 +57,8 @@ export default function WidgetPage({ page, pages, layout, editing, updateLayout,
                                             title={`Drag ${config.title}`}
                                         >&#x2630;</span>
                                         <strong>{config.title}</strong>
-                                        <button type="button" onClick={() => moveWidget(placement.id, pageWidgets[index - 1].id)} disabled={index === 0} aria-label={`Move ${config.title} earlier`}>↑</button>
-                                        <button type="button" onClick={() => moveWidget(placement.id, pageWidgets[index + 1].id)} disabled={index === pageWidgets.length - 1} aria-label={`Move ${config.title} later`}>↓</button>
+                                        <button type="button" onClick={() => moveWidget(placement.id, pageWidgets[index - 1].id)} disabled={index === 0} aria-label={`Move ${config.title} earlier`}><FontAwesomeIcon icon={faArrowUp} aria-hidden="true" /></button>
+                                        <button type="button" onClick={() => moveWidget(placement.id, pageWidgets[index + 1].id)} disabled={index === pageWidgets.length - 1} aria-label={`Move ${config.title} later`}><FontAwesomeIcon icon={faArrowDown} aria-hidden="true" /></button>
                                     </div>
                                     <div className="widget-editor-fields">
                                         <label>Page

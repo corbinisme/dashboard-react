@@ -1,11 +1,11 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import App from './App';
-import defaults from './data/layout.json';
-import widgets from './data/widgets.json';
-import { LAYOUT_STORAGE_KEY } from './data/layout';
-import { FILTER_STORAGE_KEY } from './data/filterRules';
+import App from '../src/App';
+import defaults from '../src/data/layout.json';
+import widgets from '../src/data/widgets.json';
+import { LAYOUT_STORAGE_KEY } from '../src/data/layout';
+import { DEFAULT_FILTER_WORDS, FILTER_STORAGE_KEY, LEGACY_FILTER_STORAGE_KEY } from '../src/data/filterRules';
 
-vi.mock('./Widgets/Widget', () => ({
+vi.mock('../src/Widgets/Widget', () => ({
     default: ({ id, slidesper, showFeaturedImages, filterWords }) => <div data-testid={`widget-${id}`} data-slides={slidesper} data-images={String(showFeaturedImages ?? widgets[id].showFeaturedImages)} data-filters={filterWords.join('|')}>{id}</div>
 }));
 
@@ -23,6 +23,14 @@ function order(container) {
     return [...container.querySelectorAll('[data-widget-id]')].map((element) => element.dataset.widgetId);
 }
 
+test('shows Educational in navigation without a page-body label', () => {
+    window.history.pushState({}, '', '/educational');
+    render(<App />);
+    expect(screen.getAllByText('Educational')).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'Educational' })).toBeInTheDocument();
+    expect(screen.getByTestId('widget-autoevolution')).toBeInTheDocument();
+});
+
 test('default placements cover every defined widget exactly once on a known page', () => {
     const ids = defaults.widgets.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -34,6 +42,20 @@ test('default placements cover every defined widget exactly once on a known page
         expect(item.slides).toBeGreaterThanOrEqual(1);
         expect(item.slides).toBeLessThanOrEqual(12);
     }
+});
+
+test('displays accessible move and theme icons that follow the selected theme', () => {
+    render(<App />);
+    const light = screen.getByRole('link', { name: 'Light' });
+    expect(light.querySelector('svg')).toHaveAttribute('data-icon', 'sun');
+    expect(light.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    fireEvent.click(light);
+    expect(screen.getByRole('link', { name: 'Dark' }).querySelector('svg')).toHaveAttribute('data-icon', 'moon');
+    expect(screen.getByRole('button', { name: 'Change Theme' }).querySelector('svg')).toHaveAttribute('data-icon', 'moon');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Edit layout' }));
+    expect(screen.getByRole('button', { name: 'Move Fox Good widget earlier' }).querySelector('svg')).toHaveAttribute('data-icon', 'arrow-up');
+    expect(screen.getByRole('button', { name: 'Move Fox Good widget later' }).querySelector('svg')).toHaveAttribute('data-icon', 'arrow-down');
 });
 
 test('edits, moves, and restores a layout across page navigation and reload', () => {
@@ -128,10 +150,11 @@ test('reports a storage write failure while keeping the current edit visible', (
 test('adds, restores, and removes personal content filters', () => {
     const { unmount } = render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Edit layout' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Content filters' }));
     fireEvent.change(screen.getByLabelText('Add a filter'), { target: { value: '  Snow  ' } });
     fireEvent.click(screen.getByRole('button', { name: 'Add' }));
     expect(screen.getByTestId('widget-foxGood')).toHaveAttribute('data-filters', 'Christmas|Trans|Horoscope|LGBTQ|Snow');
-    expect(JSON.parse(localStorage.getItem(FILTER_STORAGE_KEY))).toEqual(['Snow']);
+    expect(JSON.parse(localStorage.getItem(FILTER_STORAGE_KEY))).toEqual([...DEFAULT_FILTER_WORDS, 'Snow']);
     fireEvent.change(screen.getByLabelText('Add a filter'), { target: { value: 'sNow' } });
     fireEvent.click(screen.getByRole('button', { name: 'Add' }));
     expect(screen.getByRole('alert')).toHaveTextContent('already in the list');
@@ -140,9 +163,10 @@ test('adds, restores, and removes personal content filters', () => {
     render(<App />);
     expect(screen.getByTestId('widget-foxGood')).toHaveAttribute('data-filters', 'Christmas|Trans|Horoscope|LGBTQ|Snow');
     fireEvent.click(screen.getByRole('button', { name: 'Edit layout' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Content filters' }));
     fireEvent.click(screen.getByRole('button', { name: 'Remove filter Snow' }));
     expect(screen.getByTestId('widget-foxGood')).toHaveAttribute('data-filters', 'Christmas|Trans|Horoscope|LGBTQ');
-    expect(JSON.parse(localStorage.getItem(FILTER_STORAGE_KEY))).toEqual([]);
+    expect(JSON.parse(localStorage.getItem(FILTER_STORAGE_KEY))).toEqual(DEFAULT_FILTER_WORDS);
 });
 
 test('reports filter storage failures without overwriting invalid saved data', () => {
@@ -153,8 +177,58 @@ test('reports filter storage failures without overwriting invalid saved data', (
     expect(localStorage.getItem(FILTER_STORAGE_KEY)).toBe('{bad');
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('Storage disabled'); });
     fireEvent.click(screen.getByRole('button', { name: 'Edit layout' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Content filters' }));
     fireEvent.change(screen.getByLabelText('Add a filter'), { target: { value: 'Snow' } });
     fireEvent.click(screen.getByRole('button', { name: 'Add' }));
     expect(screen.getByRole('alert')).toHaveTextContent('Unable to save your filters');
     expect(screen.getByTestId('widget-foxGood')).toHaveAttribute('data-filters', 'Christmas|Trans|Horoscope|LGBTQ|Snow');
+});
+
+test('removes default filters and preserves an empty list after reload', () => {
+    const { unmount } = render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Edit layout' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Content filters' }));
+    for (const word of DEFAULT_FILTER_WORDS) {
+        fireEvent.click(screen.getByRole('button', { name: `Remove filter ${word}` }));
+    }
+    expect(screen.getByTestId('widget-foxGood')).toHaveAttribute('data-filters', '');
+    expect(screen.getByText('No content filters are active.')).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem(FILTER_STORAGE_KEY))).toEqual([]);
+    unmount();
+    render(<App />);
+    expect(screen.getByTestId('widget-foxGood')).toHaveAttribute('data-filters', '');
+});
+
+test('retains existing personal filters when upgrading and persists default removals', () => {
+    localStorage.setItem(LEGACY_FILTER_STORAGE_KEY, JSON.stringify(['Snow']));
+    const { unmount } = render(<App />);
+    expect(screen.getByTestId('widget-foxGood')).toHaveAttribute('data-filters', 'Christmas|Trans|Horoscope|LGBTQ|Snow');
+    fireEvent.click(screen.getByRole('button', { name: 'Edit layout' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Content filters' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove filter Christmas' }));
+    expect(screen.getByTestId('widget-foxGood')).toHaveAttribute('data-filters', 'Trans|Horoscope|LGBTQ|Snow');
+    unmount();
+    render(<App />);
+    expect(screen.getByTestId('widget-foxGood')).toHaveAttribute('data-filters', 'Trans|Horoscope|LGBTQ|Snow');
+    expect(localStorage.getItem(LEGACY_FILTER_STORAGE_KEY)).toBe('["Snow"]');
+});
+
+test('opens the modal, traps focus, and restores focus on Escape', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Edit layout' }));
+    const trigger = screen.getByRole('button', { name: 'Content filters' });
+    trigger.focus();
+    fireEvent.click(trigger);
+    const dialog = screen.getByRole('dialog', { name: 'Content filters' });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(screen.getByLabelText('Add a filter')).toHaveFocus();
+    expect(document.body.style.overflow).toBe('hidden');
+    const close = screen.getByRole('button', { name: 'Close content filters' });
+    close.focus();
+    fireEvent.keyDown(close, { key: 'Tab', shiftKey: true });
+    expect(screen.getByRole('button', { name: 'Done' })).toHaveFocus();
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+    expect(document.body.style.overflow).toBe('');
 });

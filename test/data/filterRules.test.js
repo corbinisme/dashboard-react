@@ -1,4 +1,4 @@
-import { compileFilterRules, DEFAULT_FILTER_WORDS, matchesFilter } from './filterRules';
+import { compileFilterRules, DEFAULT_FILTER_WORDS, matchesFilter } from '../../src/data/filterRules';
 
 test('matches case-insensitive whole words but not parts of words', () => {
     const rules = compileFilterRules(DEFAULT_FILTER_WORDS);

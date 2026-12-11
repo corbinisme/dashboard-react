@@ -64,14 +64,17 @@ images embedded in descriptions are not affected.
 
 ## Content filters
 
-The default filters are defined in `src/data/filterRules.js`. In **Edit
-layout**, add or remove personal filters under **Content filters**; additions
-are saved in this browser. Defaults always apply. Matching is case-insensitive
-and requires whole words or phrases, not parts of words. Titles and description
-text are checked, including descriptions that a widget does not display.
-Filtering happens in the browser after the source is fetched.
+The initial filters are defined in `src/data/filterRules.js`. In **Edit
+layout**, open **Content filters** to add or remove any filter, including
+defaults. Changes are saved in this browser. Previously saved personal
+filters are retained when upgrading. Matching is case-insensitive and requires
+whole words or phrases, not parts of words. Titles and description text are
+checked, including descriptions that a widget does not display. Filtering
+happens in the browser after the source is fetched.
 
 ## Testing and building
+
+Tests and their setup live in `test/`, mirroring the relevant source folders.
 
 ```powershell
 npm test -- --run

@@ -1,7 +1,7 @@
 {
   "pages": [
     { "id": "happy", "label": "Good News", "path": "" },
-    { "id": "educational", "label": "Educational", "path": "educational", "heading": "Educational" },
+    { "id": "educational", "label": "Educational", "path": "educational" },
     { "id": "entertainment", "label": "Entertainment", "path": "entertainment" }
   ],
   "widgets": [
