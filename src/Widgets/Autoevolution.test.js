@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import Autoevolution from './Autoevolution';
+import Widget from './Widget';
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -14,7 +14,7 @@ test('fetches through the deployment proxy on a nested route', async () => {
   });
   vi.stubGlobal('fetch', fetchMock);
 
-  render(<Autoevolution />);
+  render(<Widget id="autoevolution" />);
 
   await screen.findByText('Test article');
   expect(fetchMock).toHaveBeenCalledWith(

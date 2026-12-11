@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 function Header(props) {
 
     const themeChange = props.themeChange;
@@ -24,18 +25,15 @@ function Header(props) {
             
                         <div className="d-flex headercontainer">
                             <div className={`desktopmenu ${menuOpen?'shown':''}`}>
-                                <a className="nav-link pageToggle happy" data-page="good" href={import.meta.env.BASE_URL}>
-                                    Good News 
-                                </a>
-                            
-                                <a className="nav-link pageToggle educational active" data-page="learn" href={`${import.meta.env.BASE_URL}educational`}>
-                                        Educational 
-                                </a> 
-                                <a className="nav-link pageToggle educational active" data-page="learn" href={`${import.meta.env.BASE_URL}entertainment`}>
-                                        Entertainment 
-                                </a>   
+                                {props.pages.map((page) => (
+                                    <Link key={page.id} className="nav-link pageToggle" to={`/${page.path}`} onClick={() => setMenuOpen(false)}>
+                                        {page.label}
+                                    </Link>
+                                ))}
                             </div>
-                    
+                            <button type="button" className="btn btn-secondary me-2" aria-pressed={props.editing} onClick={() => props.setEditing(!props.editing)}>
+                                {props.editing ? 'Done editing' : 'Edit layout'}
+                            </button>
                     
                             <a className="btn btn-secondary themeToggle" 
                                 onClick={() => themeChange(theme)}

@@ -134,6 +134,46 @@
   height: 450px;
 }
 
+.widget-editor {
+  border: 1px solid var(--headerBorder);
+  background: var(--headerBG);
+  padding: .75rem;
+}
+
+.widget-editor-heading, .widget-editor-fields {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+.widget-editor-heading strong {
+  flex: 1;
+}
+
+.widget-drag-handle {
+  cursor: grab;
+  font-size: 1.4rem;
+}
+
+.widget-editor-fields {
+  margin-top: .5rem;
+}
+
+.widget-editor-fields label {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+}
+
+.widget-placement {
+  min-width: 0;
+}
+
+.content-filters {
+  margin-top: 1.5rem;
+}
+
 
 .widget_thingstobehappyabout .card-body {
   height: 350px;

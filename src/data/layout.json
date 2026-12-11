@@ -1,0 +1,24 @@
+{
+  "pages": [
+    { "id": "happy", "label": "Good News", "path": "" },
+    { "id": "educational", "label": "Educational", "path": "educational", "heading": "Educational" },
+    { "id": "entertainment", "label": "Entertainment", "path": "entertainment" }
+  ],
+  "widgets": [
+    { "id": "bibleVOD", "page": "happy", "columns": 12, "slides": 1 },
+    { "id": "foxGood", "page": "happy", "columns": 12, "slides": 3 },
+    { "id": "sunnySkyz", "page": "happy", "columns": 12, "slides": 3 },
+    { "id": "thingsToBeHappyAbout", "page": "happy", "columns": 12, "slides": 1 },
+    { "id": "positive", "page": "happy", "columns": 6, "slides": 1 },
+    { "id": "good", "page": "happy", "columns": 6, "slides": 1 },
+    { "id": "godTube", "page": "happy", "columns": 12, "slides": 2 },
+    { "id": "autoevolution", "page": "educational", "columns": 12, "slides": 3 },
+    { "id": "makeUseOf", "page": "educational", "columns": 12, "slides": 3 },
+    { "id": "wotd", "page": "educational", "columns": 6, "slides": 1 },
+    { "id": "devto", "page": "educational", "columns": 6, "slides": 1 },
+    { "id": "lifehacker", "page": "educational", "columns": 12, "slides": 3 },
+    { "id": "boredPanda", "page": "entertainment", "columns": 12, "slides": 3 },
+    { "id": "buzzfeed", "page": "entertainment", "columns": 12, "slides": 3 },
+    { "id": "cheezeburger", "page": "entertainment", "columns": 12, "slides": 3 }
+  ]
+}

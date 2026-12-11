@@ -1,0 +1,110 @@
+{
+  "autoevolution": {
+    "title": "Autoevolution Widget",
+    "className": "widget_auto",
+    "showFeaturedImages": true,
+    "source": { "url": "https://api.rss2json.com/v1/api.json?rss_url=http://feeds.feedburner.com/autoevolution/jwcA", "endpoint": "proxy", "format": "rss" }
+  },
+  "bibleVOD": {
+    "title": "Bible Verse of the Day",
+    "className": "widget_biblevod",
+    "display": "verse",
+    "showFeaturedImages": false,
+    "source": { "url": "https://www.biblegateway.com/votd/get/?format=atom", "endpoint": "proxy", "format": "atom" }
+  },
+  "boredPanda": {
+    "title": "BoredPanda widget",
+    "showFeaturedImages": true,
+    "source": { "url": "https://api.rss2json.com/v1/api.json?rss_url=https://www.boredpanda.com/feed/", "format": "rss", "imageSource": "article" }
+  },
+  "buzzfeed": {
+    "title": "Buzzfeed widget",
+    "showFeaturedImages": true,
+    "categories": [
+      { "label": "index", "value": "index" },
+      { "label": "cute", "value": "cute" },
+      { "label": "nifty", "value": "nifty" },
+      { "label": "lol", "value": "lol" }
+    ],
+    "defaultCategory": "cute",
+    "source": { "url": "https://api.rss2json.com/v1/api.json?rss_url=https://www.buzzfeed.com/{category}.xml", "format": "rss" }
+  },
+  "cheezeburger": {
+    "title": "Cheezeburger widget",
+    "showFeaturedImages": true,
+    "source": { "url": "https://api.rss2json.com/v1/api.json?rss_url=https://www.cheezburger.com/rss", "format": "rss" }
+  },
+  "devto": {
+    "title": "Dev.to widget",
+    "showFeaturedImages": true,
+    "source": { "url": "https://api.rss2json.com/v1/api.json?rss_url=https://dev.to/feed", "endpoint": "proxy", "format": "rss" }
+  },
+  "foxGood": {
+    "title": "Fox Good widget",
+    "showFeaturedImages": true,
+    "source": { "url": "https://www.foxnews.com/api/article-search?searchBy=tags&values=fox-news%2Fgood-news&excludeBy=tags&excludeValues=&size=11&from=0&mediaTags=good_news", "format": "array" }
+  },
+  "godTube": {
+    "title": "GodTube",
+    "className": "",
+    "showFeaturedImages": true,
+    "categories": [
+      { "label": "Popular", "value": "most-popular" },
+      { "label": "Cute", "value": "cute-videos" },
+      { "label": "Inspirational", "value": "inspirational-videos" },
+      { "label": "Music", "value": "music-videos" }
+    ],
+    "defaultCategory": "most-popular",
+    "source": {
+      "url": "https://www.godtube.com/media/sort/?categoryUrl={category}&sort=MostPopular&time=Today&page=1&size=15",
+      "endpoint": "proxy",
+      "format": "data",
+      "fields": { "title": "name", "link": "siteUrl", "image": "mediaPreviewUrl" }
+    }
+  },
+  "good": {
+    "title": "Good widget",
+    "showFeaturedImages": true,
+    "source": { "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.goodnewsnetwork.org%2Ffeed%2F", "format": "rss" }
+  },
+  "lifehacker": {
+    "title": "Lifehacker widget",
+    "showFeaturedImages": true,
+    "source": { "url": "https://api.rss2json.com/v1/api.json?rss_url=https://lifehacker.com/rss", "format": "rss" }
+  },
+  "makeUseOf": {
+    "title": "Makeuseof widget",
+    "showFeaturedImages": true,
+    "source": { "url": "http://feeds.feedburner.com/makeuseof/pMkw", "endpoint": "loadRSS", "format": "array", "fields": { "link": "guid", "image": "image" } }
+  },
+  "positive": {
+    "title": "Positive News",
+    "showFeaturedImages": true,
+    "source": { "url": "https://www.positive.news/feed/", "endpoint": "loadRSS", "format": "array", "fields": { "link": "guid" } }
+  },
+  "sunnySkyz": {
+    "title": "SunnySkyz widget",
+    "showFeaturedImages": true,
+    "source": { "url": "https://feeds.feedburner.com/SunnySkyz", "endpoint": "loadRSS", "format": "array", "fields": { "link": "guid" }, "imageSource": "description", "hideDescription": true, "decodeTitle": true, "limit": 6 }
+  },
+  "thingsToBeHappyAbout": {
+    "title": "Things to be Happy About",
+    "className": "widget_thingstobehappyabout",
+    "display": "list",
+    "showFeaturedImages": false,
+    "categories": [
+      { "label": "happy", "value": "happy" },
+      { "label": "questions", "value": "questions" },
+      { "label": "trivia", "value": "trivia" },
+      { "label": "meditation", "value": "meditation" }
+    ],
+    "defaultCategory": "happy",
+    "source": { "url": "https://thingstobehappyabout.com/data/api/{category}.php?q=", "endpoint": "proxy", "format": "array" }
+  },
+  "wotd": {
+    "title": "Word of the Day",
+    "className": "widget_auto",
+    "showFeaturedImages": true,
+    "source": { "url": "https://api.rss2json.com/v1/api.json?rss_url=https://wordsmith.org/awad/rss1.xml", "format": "rss" }
+  }
+}

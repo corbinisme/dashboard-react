@@ -14,7 +14,7 @@ function SwiperComponent(props) {
     }
     return (
         <Swiper
-        key={props.data && "key_" + props.data.length}
+        key={`${props.data?.length || 0}_${slidesPer}`}
             modules={[Navigation, Pagination, Scrollbar, A11y]}
             
             navigation
@@ -43,9 +43,11 @@ function SwiperComponent(props) {
                 let imageUrl = p.enclosure && p.enclosure.link ? p.enclosure.link : "https://placehold.co/600x400/EEE/31343C?text=No+Image";
                 return(
                     <SwiperSlide key={p.link} className="card p-2 col-sm-3">
-                        <a href={p.link} target="_blank">
-                            <img src={imageUrl} className="card-img-top" />
-                        </a>
+                        {props.showFeaturedImages !== false && (
+                            <a href={p.link} target="_blank" rel="noreferrer">
+                                <img src={imageUrl} className="card-img-top" alt="" />
+                            </a>
+                        )}
                             <div className="card-body">
                             <a href={p.link} target="_blank">
                                 <h5 className="card-title">{p.title}</h5>
